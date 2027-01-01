@@ -1,0 +1,14 @@
+# Never commit a router's real configuration backup.
+*.bin
+backup*.tar
+*.cry
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Playwright / OS
+state.json
+.DS_Store
