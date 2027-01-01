@@ -1,0 +1,21 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  roundtrip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile check
+        run: python3 -m py_compile c6cfg.py patch_config.py disas.py web/*.py
+
+      - name: Round-trip test (synthetic fixture)
+        run: python3 tests/test_roundtrip.py

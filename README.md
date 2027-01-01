@@ -1,5 +1,7 @@
 # Archer C6 v2 — SSH enablement toolkit
 
+[![test](https://github.com/sccc1/archer-c6-ssh/actions/workflows/test.yml/badge.svg)](https://github.com/sccc1/archer-c6-ssh/actions/workflows/test.yml)
+
 Tools to reproduce the write-up **[Getting a root shell on a TP-Link Archer C6](https://midnightroot.com/archer-c6-ssh/)**:
 give a stock Archer C6 v2 (firmware **1.3.6**) an interactive root SSH shell by
 forging the router's own configuration backup. No flashing required.
