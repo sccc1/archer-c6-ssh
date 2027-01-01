@@ -94,11 +94,14 @@ def main():
             print("note: nothing to change (already in the requested state)")
         open(xml, "w", encoding="utf-8").write(patched)
 
-        # 5. rebuild inner gzip(tar) with the SAME member path, then outer tar
+        # 5. rebuild inner gzip(tar) with the SAME member path, then outer tar.
+        #    -b 1 (one 512-byte record) stops GNU tar padding the archive to
+        #    10 KiB; --format=gnu matches the vendor's BusyBox tar header.
         rel = os.path.relpath(xml, inner)              # e.g. tmp/user-config.xml
-        subprocess.run(["tar", "-czf", ucpath, "-b", "1", "-C", inner, rel], check=True)
+        subprocess.run(["tar", "--format=gnu", "-czf", ucpath, "-b", "1", "-C", inner, rel],
+                       check=True)
         newtar = os.path.join(work, "outer.new")
-        _tar(["-cf", newtar, "-b", "1", "-C", ext, "."])
+        _tar(["--format=gnu", "-cf", newtar, "-b", "1", "-C", ext, "."])
 
         # 6. re-encrypt
         out = c6cfg.encrypt(open(newtar, "rb").read())
