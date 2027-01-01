@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Keep the pinned action versions in .github/workflows current.
+  # No pip entry: the toolkit is stdlib-only, and playwright is an optional
+  # extra for web/, so there is no manifest for the pip ecosystem to track.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns: ["*"]
